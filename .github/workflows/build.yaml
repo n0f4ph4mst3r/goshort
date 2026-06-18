@@ -29,9 +29,14 @@ jobs:
           echo "⏳ Waiting for services to boot..."
           sleep 10
 
-      - name: Run tests 
-        run: |
-          docker compose exec app sh -c "go test ./tests/... -count=1 | grep -v '\[no test files\]'"
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run tests
+        run: go test ./tests/... -count=1 | grep -v '\[no test files\]'
 
       - name: Shutdown compose
         if: always()
