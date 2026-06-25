@@ -42,7 +42,7 @@ To develop the app manually, you need the following tools installed:
 If you don't have these tools installed natively, you can spin them up quickly inside Docker containers using the provided Compose file:
 
 ```bash
-docker-compose up -d outbox postgres redis redpanda shortener-topics
+docker-compose up -d outbox postgres redis redpanda topics-init
 ```
 
 This command starts the infrastructure components in the background (`-d`). Wait until all containers are healthy before running the application. You can check their status using `docker ps`.
