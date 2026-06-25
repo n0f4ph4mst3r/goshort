@@ -104,7 +104,7 @@ services:
       redpanda:
         condition: service_healthy
     command: 
-      - "rpk topic create UrlSaved UrlDeleted --brokers redpanda:9092 --partitions 3 --replicas 1 || true"
+      - "rpk topic create UrlSaved UrlDeleted --brokers ${BROKER_URL} --partitions 3 --replicas 1 || true"
 
 networks:
   goshort-local-network:
