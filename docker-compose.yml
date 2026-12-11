@@ -33,7 +33,7 @@ services:
       DATABASE_URL: "${DATABASE_URL}"
       BROKER_URL: "${BROKER_URL}"
     healthcheck:
-      test: ["CMD-SHELL", "pgrep -f outbox-relay"] 
+      test: ["CMD-SHELL", "pgrep -f app"] 
       start_period: 15s
       interval: 5s
       timeout: 5s
