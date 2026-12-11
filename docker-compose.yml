@@ -27,7 +27,7 @@ services:
 
   outbox:
     container_name: goshort_outbox
-    image: ghcr.io/n0f4ph4mst3r/outbox-relay:latest
+    image: ghcr.io/n0f4ph4mst3r/outbox-relay:0.1.0
     environment:
       CONFIG_PATH: /config/config.yaml
       DATABASE_URL: "${DATABASE_URL}"
